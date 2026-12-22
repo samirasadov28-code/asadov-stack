@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>How many solar panels do I need in Ireland? Sizing explained | Asadov Stack</title><meta name="description" content="Most Irish homes need about 9 to 10 panels. Size from your annual kWh, not your roof, and check self-use and the SEAI grant cap before going bigger. Worked example inside."><link rel="canonical" href="https://asadov-stack.netlify.app/guides/how-many-solar-panels-do-i-need-ireland/"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FFFFFF; --panel: #F8FAFC; --line: #E5E7EB;
+  --text: #0F172A; --muted: #475569; --dim: #94A3B8;
+  --accent: #14B8A6; --accent-strong: #0D9488;
+  --green: #10B981;
+}
+html, body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { min-height: 100vh; }
+a { color: var(--accent-strong); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  border-bottom: 1px solid var(--line); padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(12px); background-color: rgba(255,255,255,0.85);
+}
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700;
+  color: #FFFFFF; font-size: 16px; flex-shrink: 0;
+}
+.brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.2px; }
+.brand-role { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.back-link { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.back-link:hover { color: var(--accent-strong); text-decoration: none; }
+
+.prose {
+  max-width: 760px; margin: 0 auto; padding: 56px 28px 80px;
+}
+.prose .eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; font-weight: 600;
+  color: var(--accent-strong); margin-bottom: 12px;
+}
+.prose h1 {
+  font-size: 40px; font-weight: 700; letter-spacing: -1px;
+  line-height: 1.1; margin-bottom: 8px;
+}
+.prose .effective {
+  color: var(--muted); font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 40px; padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.prose h2 {
+  font-size: 18px; font-weight: 700; letter-spacing: -0.2px;
+  margin-top: 40px; margin-bottom: 12px; color: var(--text);
+}
+.prose p {
+  font-size: 15px; line-height: 1.75; color: #334155;
+  margin-bottom: 14px;
+}
+.prose ul {
+  margin: 0 0 14px 20px;
+}
+.prose ul li {
+  font-size: 15px; line-height: 1.75; color: #334155;
+  margin-bottom: 6px;
+}
+.prose strong { color: var(--text); }
+
+.footer {
+  padding: 32px 28px 40px; max-width: 1200px; margin: 0 auto;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; flex-wrap: wrap;
+}
+.footer .who { color: var(--muted); font-size: 13px; }
+.footer .who strong { color: var(--text); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { color: var(--dim); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1px; }
+.footer-links a:hover { color: var(--accent-strong); text-decoration: none; }
+
+@media (max-width: 640px) {
+  .prose { padding: 36px 20px 60px; }
+  .prose h1 { font-size: 30px; }
+  .topbar { padding: 12px 20px; }
+  .brand-role { display: none; }
+}
+
+.prose ol {margin:0 0 18px 22px;} .prose li {font-size:15px;line-height:1.75;color:#334155;margin-bottom:8px;}
+.prose a {text-decoration:underline;} .intro{font-size:18px!important;} .guide-card{border:1px solid var(--line);border-radius:12px;padding:24px;margin:22px 0;background:var(--panel);} .guide-card h2{margin-top:0;} .guide-card a{font-weight:600;} .assumptions{background:var(--panel);border-left:3px solid var(--accent);padding:16px;}
+.prose ol{margin:0 0 14px 20px}.prose ol li{font-size:15px;line-height:1.75;color:#334155;margin-bottom:6px}.prose table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}.prose th,.prose td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:#334155}.prose th{background:var(--panel);color:var(--text)}
+</style></head><body><header class="topbar"><a class="brand" href="/"><div class="brand-mark">SA</div><div><div class="brand-name">Asadov Stack</div><div class="brand-role">Practical tools for financial decisions</div></div></a><a class="back-link" href="/guides/">Guides</a></header><main class="prose"><div class="eyebrow">ROOFSOLAR GUIDE - IRELAND</div><h1>How many solar panels do I need in Ireland?</h1>
+<h2>The 30-second answer</h2>
+<p>For most Irish homes, about 9 to 10 panels. Start from your annual electricity use in kWh, not from your roof size or a sales package. The CRU typical household uses 4,200 kWh a year. At roughly 900 kWh generated per kWp a year in Ireland, a 4.4 kWp system of ten 440W panels generates about 3,960 kWh, close to that annual use. It also reaches the maximum SEAI panel grant of €1,800, which stops rising above 4 kWp. Go smaller if you use much less than 4,200 kWh and are out all day. Go bigger mainly if you have, or firmly plan, an EV, a heat pump or high daytime use.</p>
+<h2>Step 1: find your annual use</h2>
+<ol><li>Add up the kWh on your last 12 months of bills, or check your smart meter data. Use kWh, not euro, because tariffs change.</li><li>Add planned loads honestly. An EV driven about 15,000 km a year adds roughly 2,500 kWh. A heat pump can add several thousand kWh, mostly in winter when panels generate least.</li><li>Note when you use electricity. The same 4,200 kWh is worth more solar saving if much of it is daytime use.</li></ol>
+<h2>Step 2: convert use into system size</h2>
+<p>Illustrative arithmetic at 900 kWh per kWp a year and 440W panels. Your roof, direction and location will move the yield.</p>
+<table><thead><tr><th>Annual use</th><th>Size to match annual use</th><th>Panels at 440W</th></tr></thead><tbody><tr><td>2,500 kWh</td><td>about 2.8 kWp</td><td>about 6 to 7</td></tr><tr><td>4,200 kWh (CRU typical)</td><td>about 4.7 kWp</td><td>about 10 to 11</td></tr><tr><td>6,000 kWh</td><td>about 6.7 kWp</td><td>about 15</td></tr><tr><td>8,000 kWh (for example EV plus heat pump)</td><td>about 8.9 kWp</td><td>about 20</td></tr></tbody></table>
+<p>Matching annual use is a starting point, not the target. The next section is why.</p>
+<h2>A worked example: why matching annual use does not zero the bill</h2>
+<p>Illustrative example only, not an installer quote: a home using 4,200 kWh a year, import price 38c per kWh, export price 19c per kWh, generation 900 kWh per kWp. Self-use shares below are assumptions to show the mechanism, not promises.</p>
+<table><thead><tr><th>System</th><th>Panels</th><th>Generation</th><th>Assumed self-use</th><th>Value a year</th><th>Still imported</th></tr></thead><tbody><tr><td>2.2 kWp</td><td>5</td><td>1,980 kWh</td><td>70%</td><td>about €640</td><td>2,814 kWh</td></tr><tr><td>4.4 kWp</td><td>10</td><td>3,960 kWh</td><td>50%</td><td>about €1,129</td><td>2,220 kWh</td></tr><tr><td>6.6 kWp</td><td>15</td><td>5,940 kWh</td><td>40%</td><td>about €1,580</td><td>1,824 kWh</td></tr></tbody></table>
+<p>Three things to notice:</p>
+<ol><li>The 4.4 kWp system generates 94% of annual use, yet the home still imports 2,220 kWh, because generation peaks at midday in summer and use peaks in the morning, evening and winter. The standing charge also stays. There is no zero bill here.</li><li>Each extra panel earns less than the one before. Moving from 4.4 to 6.6 kWp adds 1,980 kWh of generation but only about €451 of value, roughly 23c per extra kWh, because most of the extra is exported at 19c rather than saving a 38c import. Bigger can still pay, especially at a low marginal install cost, but judge it on that marginal value, not the average.</li><li>A small system is not a failed system. At 2.2 kWp most output is used at home, so each kWh generated is worth close to the import price. For a low-use home that is out all day, that can beat a larger system on payback even though the bill saving is smaller.</li></ol>
+<h2>The grant shapes the sensible sizes</h2>
+<p>The SEAI solar electricity grant pays €700 per kWp for the first 2 kWp, then €200 per extra kWp up to 4 kWp, so the panel grant caps at €1,800. A battery of 5 kWh or more adds a flat €600. Nothing extra is paid above 4 kWp.</p>
+<ol><li>About 2 kWp (4 to 5 panels): €1,400 of grant, the highest grant per kWp, and high self-use in an average home.</li><li>About 4 to 4.4 kWp (9 to 10 panels): the full €1,800 panel grant, and generation close to typical annual use. This is why it is the default recommendation.</li><li>Above 4 kWp: no extra grant, so extra panels must justify themselves on marginal value alone. They often can, because scaffolding and labour are already paid for, but the case rests on daytime use, an EV or a heat pump, not on the grant.</li></ol>
+<p>Your home must have been built and occupied before 2025 for the standard grant, and higher grants of up to €9,000 apply for homeowners on qualifying welfare payments. Check the current rules before you apply, and confirm the amount on your letter of offer.</p>
+<h2>What should move you up or down a size</h2>
+<ol><li>Daytime occupancy. Working from home, a heat pump running in daylight or an EV charged at home in the day supports a larger system. An empty house from 8 to 6 supports a smaller one, or a battery assessed on its own numbers.</li><li>Roof direction and shading. South is best for total generation. An east-west split generates less in total but spreads it across morning and evening, which can raise self-use. Heavy shading can make extra panels poor value wherever they fit.</li><li>Your tariff. On a cheap night rate, charging an EV or battery at night can be worth more than extra panels exporting at midday. Compare the two before buying both.</li><li>Future loads you are sure about. Sizing for an EV you will buy next year is reasonable. Sizing for one you might buy in five years usually is not, because the extra panels export cheaply in the meantime.</li><li>Roof space and structure. Each panel needs roughly 2 square metres plus clearances. If the good roof only fits 7 panels well, 7 good panels beat 10 with 3 in shade.</li></ol>
+<h2>Run your own numbers</h2>
+<p>The table above uses a national yield. Your payback depends on your roof, your tariff and your daytime use, which is exactly what a sizing rule of thumb cannot see. RoofSolar takes your address, uses PVGIS irradiance for that location, and models 25-year cashflow, payback, export earnings and battery and EV economics, with tariff, grant and consumption assumptions you can edit to match your bill and any quote you have been given. Try your likely size, then one size up and one size down, and compare the marginal value. It is an estimate to check quotes against, not a quote itself.</p>
+<p>Try RoofSolar: <a href="https://roofsolars.netlify.app/">https://roofsolars.netlify.app/</a></p>
+<p>Related reading:</p>
+<ol><li>When do solar panels pay for themselves? The payback maths, honestly - <a href="https://asadov-stack.netlify.app/guides/solar-payback/">https://asadov-stack.netlify.app/guides/solar-payback/</a></li><li>Asadov Stack tools for financial decisions - <a href="https://asadov-stack.netlify.app/">https://asadov-stack.netlify.app/</a></li></ol>
+<h2>Common questions</h2>
+<p><strong>How many solar panels does a typical Irish house need?</strong> About 9 to 10 panels, a 4 to 4.4 kWp system, for a home using around the CRU typical 4,200 kWh a year. That generates roughly 3,600 to 3,960 kWh a year at typical Irish yields and reaches the maximum €1,800 SEAI panel grant.</p>
+<p><strong>Is it worth installing more than 4 kWp if the grant stops there?</strong> It can be, but the extra panels get no extra grant and mostly export at the lower export rate, so their value per kWh is lower. It works best with high daytime use, an EV charged at home in daylight, or a heat pump. Judge the extra panels on their marginal saving against their marginal cost.</p>
+<p><strong>How much roof space do I need for 10 panels?</strong> Roughly 20 square metres of usable roof, plus the edge clearances your installer must leave. Orientation, pitch, chimneys and shading matter as much as the raw area, so a survey decides what actually fits well.</p>
+<p><strong>Should I size for an EV or heat pump I do not have yet?</strong> Only if the purchase is firm and near. An EV adds roughly 2,500 kWh a year at typical mileage, which supports about 6 extra panels if it charges at home in daylight. If it will charge overnight on a cheap rate, extra panels help much less.</p>
+<p><strong>Does a bigger system remove my electricity bill?</strong> No. Even a system generating as much as you use over a year still leaves you importing in the evening and winter, exporting at midday in summer, and paying the standing charge. Expect a much smaller bill, not no bill.</p>
+<p><em>This guide is general information, not financial advice. Figures are calculated illustrations using December 2026 grant rates, the CRU typical consumption figure and stated yield and tariff assumptions. Your installer quote, roof, tariff and grant letter will differ.</em></p>
+<h2>Sources and assumptions</h2>
+<p>Checked 22 December 2026.</p>
+<ol><li>SEAI solar electricity grant (amounts, battery grant, built-and-occupied-before-2025 rule): <a href="https://www.seai.ie/grants/home-energy-grants/individual-grants/solar-electricity-grant">https://www.seai.ie/grants/home-energy-grants/individual-grants/solar-electricity-grant</a></li><li>CRU typical household electricity use of 4,200 kWh a year: <a href="https://www.energia.ie/energy-plans/estimated-annual-bill">https://www.energia.ie/energy-plans/estimated-annual-bill</a></li><li>Irish sizing context, panel wattages and PVGIS yield range: <a href="https://solar123.ie/how-many-solar-panels-do-i-need-ireland/">https://solar123.ie/how-many-solar-panels-do-i-need-ireland/</a></li><li>RoofSolar features and Ireland default tariff of €0.38/kWh, dataset labelled December 2026, verified on the live site: <a href="https://roofsolars.netlify.app/">https://roofsolars.netlify.app/</a></li><li>Yield of 900 kWh per kWp, 440W panels, 19c export price and the self-use shares are illustrative assumptions, not offers from any installer or supplier.</li></ol>
+</main><footer class="footer"><div class="who"><strong>Samir Asadov</strong> · CFA · M&amp;A · Structured Finance</div><div class="footer-links"><a href="/">TOOLS</a><a href="/guides/">GUIDES</a><a href="/privacy">PRIVACY</a><a href="/terms">TERMS</a></div></footer></body></html>

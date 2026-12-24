@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to calculate startup runway (and why the simple formula misleads) | Asadov Stack</title><meta name="description" content="Runway is cash divided by net burn, but that snapshot can be wrong by a year. Worked example showing flat, growing and hiring cases, plus the default-alive test."><link rel="canonical" href="https://asadov-stack.netlify.app/guides/how-to-calculate-startup-runway/"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FFFFFF; --panel: #F8FAFC; --line: #E5E7EB;
+  --text: #0F172A; --muted: #475569; --dim: #94A3B8;
+  --accent: #14B8A6; --accent-strong: #0D9488;
+  --green: #10B981;
+}
+html, body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { min-height: 100vh; }
+a { color: var(--accent-strong); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  border-bottom: 1px solid var(--line); padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(12px); background-color: rgba(255,255,255,0.85);
+}
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700;
+  color: #FFFFFF; font-size: 16px; flex-shrink: 0;
+}
+.brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.2px; }
+.brand-role { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.back-link { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.back-link:hover { color: var(--accent-strong); text-decoration: none; }
+
+.prose {
+  max-width: 760px; margin: 0 auto; padding: 56px 28px 80px;
+}
+.prose .eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; font-weight: 600;
+  color: var(--accent-strong); margin-bottom: 12px;
+}
+.prose h1 {
+  font-size: 40px; font-weight: 700; letter-spacing: -1px;
+  line-height: 1.1; margin-bottom: 8px;
+}
+.prose .effective {
+  color: var(--muted); font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 40px; padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.prose h2 {
+  font-size: 18px; font-weight: 700; letter-spacing: -0.2px;
+  margin-top: 40px; margin-bottom: 12px; color: var(--text);
+}
+.prose p {
+  font-size: 15px; line-height: 1.75; color: #334155;
+  margin-bottom: 14px;
+}
+.prose ul {
+  margin: 0 0 14px 20px;
+}
+.prose ul li {
+  font-size: 15px; line-height: 1.75; color: #334155;
+  margin-bottom: 6px;
+}
+.prose strong { color: var(--text); }
+
+.footer {
+  padding: 32px 28px 40px; max-width: 1200px; margin: 0 auto;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; flex-wrap: wrap;
+}
+.footer .who { color: var(--muted); font-size: 13px; }
+.footer .who strong { color: var(--text); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { color: var(--dim); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1px; }
+.footer-links a:hover { color: var(--accent-strong); text-decoration: none; }
+
+@media (max-width: 640px) {
+  .prose { padding: 36px 20px 60px; }
+  .prose h1 { font-size: 30px; }
+  .topbar { padding: 12px 20px; }
+  .brand-role { display: none; }
+}
+
+.prose ol {margin:0 0 18px 22px;} .prose li {font-size:15px;line-height:1.75;color:#334155;margin-bottom:8px;}
+.prose a {text-decoration:underline;} .intro{font-size:18px!important;} .guide-card{border:1px solid var(--line);border-radius:12px;padding:24px;margin:22px 0;background:var(--panel);} .guide-card h2{margin-top:0;} .guide-card a{font-weight:600;} .assumptions{background:var(--panel);border-left:3px solid var(--accent);padding:16px;}
+.prose ol{margin:0 0 14px 20px}.prose ol li{font-size:15px;line-height:1.75;color:#334155;margin-bottom:6px}.prose table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}.prose th,.prose td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:#334155}.prose th{background:var(--panel);color:var(--text)}
+.prose table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}.prose th,.prose td{border:1px solid var(--line);padding:10px;text-align:left;line-height:1.5}.prose ol{margin:0 0 14px 20px}.prose ol li{font-size:15px;line-height:1.75;color:#334155;margin-bottom:6px}</style></head><body><header class="topbar"><a class="brand" href="/"><div class="brand-mark">SA</div><div><div class="brand-name">Asadov Stack</div><div class="brand-role">Practical tools for financial decisions</div></div></a><a class="back-link" href="/guides/">Guides</a></header><main class="prose"><div class="eyebrow">MODELUP GUIDE</div><h1>How to calculate startup runway, and why the simple formula misleads</h1><h2>The 30-second answer</h2><p>Runway is how many months your cash lasts. The simple version: divide the cash in the bank by your monthly net burn, where net burn is cash spent minus cash collected in the month. €600,000 in the bank and €50,000 of net burn gives 12 months. Use that as a snapshot, not a forecast. If revenue is growing, you will usually last longer than the snapshot says, and you may reach break-even before the cash ends. If you are about to hire, you will last less time than it says. The honest answer comes from projecting cash month by month, which the example below does for one company with three different futures.</p><h2>The three numbers you need</h2><ol><li>Cash you can actually spend today. Bank balances you control, not invoices you have sent, not a term sheet, not money restricted for another purpose.</li><li>Gross burn: all cash going out in a month. Payroll with employer costs, contractors, rent, software, marketing, tax payments, loan repayments. Cash out, not accounting costs, so depreciation does not count.</li><li>Cash collected in the month. Money that landed, not revenue recognised. An annual prepayment makes one month look wonderful and the next eleven look worse, which is why most founders average net burn over the last three months rather than trusting a single month.</li></ol><p>Net burn = gross burn - cash collected. Runway = cash / net burn. If net burn is zero or negative, runway is not a useful number because the bank balance is not falling.</p><h2>A worked example: one company, three futures</h2><p>Illustrative example only: a startup with €600,000 in the bank, spending €70,000 a month and collecting €20,000 a month from customers. Net burn today is €50,000, so the simple formula says 12 months of runway. Now project it month by month.</p><table><thead><tr><th>Case</th><th>What changes</th><th>Result</th></tr></thead><tbody><tr><td>1. Nothing changes</td><td>Revenue stays at €20,000, costs stay at €70,000</td><td>Cash hits zero at the end of month 12. The simple formula was right, because nothing moved.</td></tr><tr><td>2. Revenue grows 5% a month</td><td>Costs stay at €70,000</td><td>Cash lasts about 14.4 months, running out during month 15. Growth bought roughly two and a half extra months, but break-even is still far away.</td></tr><tr><td>3. Revenue grows 10% a month</td><td>Costs stay at €70,000</td><td>The cash never runs out. The balance bottoms out at about €179,500 at the end of month 14, revenue passes costs in month 15 at about €75,950, and the balance climbs from there.</td></tr></tbody></table><p>Same company, same starting burn, three answers: 12 months, about 14.4 months, or no cash-out date at all. That spread is the whole point. A single division cannot tell you which future you are in. Your growth rate and your cost decisions can.</p><h2>The hiring trap, in numbers</h2><p>Take case 3, the comfortable one, and add two hires costing €15,000 a month in total from month 4, taking monthly costs to €85,000. Revenue still grows 10% a month. The company still survives, but only just: the cash balance bottoms out at about €4,000 at the end of month 16, and break-even slips to month 17. One delayed customer payment, one month of slower growth, and that plan runs out of money before it works.</p><p>This is why runway should be checked before a hire, not after. The question is not &quot;can we afford this salary this month?&quot; It is &quot;what does this do to our lowest cash point, and how much room for error is left?&quot;</p><h2>Are you default alive?</h2><p>Paul Graham&#x27;s test asks one question: with costs held where they are and revenue growing at its recent rate, do you reach break-even before the money runs out? If yes, you are default alive and a fundraise buys speed. If no, you are default dead and a fundraise buys time, which means the plan depends on investors saying yes.</p><p>In the example, case 3 is default alive with room to spare. Case 2 is default dead: growth helps, but not enough. The hiring version of case 3 is default alive on paper and fragile in practice, because the lowest cash point leaves almost no margin. Report all three numbers to yourself and your board: months of runway, break-even month, and lowest cash point. The third one is where plans actually break.</p><h2>How much runway should you raise for?</h2><p>A common planning range is 18 to 24 months. The logic is timing, not magic: you need 12 to 18 months to hit the milestones that make the next round or profitability credible, plus several months to raise that round without negotiating against a cash-out date. Raising only 12 months usually means starting the next fundraise at month 6, which is early to show results and late to feel relaxed.</p><p>Work backwards from milestones rather than picking a round number. Cost the team and spend needed to reach the milestone, add a buffer for slippage and fundraising time, subtract the cash you will still have at close. Months of runway are the output of that calculation, not the starting point.</p><h2>Run your own numbers</h2><p>The snapshot formula takes a minute. The month-by-month version is where the decisions are: growth rate, hiring plan, pricing, churn and the lowest cash point all interact. ModelUp builds that first model for you. Describe your startup, review the pre-filled assumptions, and the free preview shows a 5-year P&amp;L summary, cash runway and break-even year, with no signup required. The fuller model adds conservative, base and aggressive scenarios, unit economics, a cap table and a formula-driven Excel download you can interrogate and rebuild. Treat it as a first draft to challenge, not as investor advice or a substitute for your own numbers.</p><p>Try ModelUp: <a href="https://modelups.netlify.app/">https://modelups.netlify.app/</a></p><p>Related reading:</p><ol><li>Mortgage cashback vs a lower rate: which is cheaper? - <a href="https://asadov-stack.netlify.app/guides/mortgage-overpayment/">https://asadov-stack.netlify.app/guides/mortgage-overpayment/</a></li><li>Are solar panels worth it in Ireland? Payback explained - <a href="https://asadov-stack.netlify.app/guides/solar-panel-payback-ireland/">https://asadov-stack.netlify.app/guides/solar-panel-payback-ireland/</a></li><li>Asadov Stack tools for financial decisions - <a href="https://asadov-stack.netlify.app/">https://asadov-stack.netlify.app/</a></li></ol><h2>Common questions</h2><p><strong>What is the difference between gross burn and net burn?</strong> Gross burn is everything you spend in a month. Net burn is spending minus cash collected, so it is the amount your bank balance actually falls. Runway uses net burn.</p><p><strong>Should I use one month of burn or an average?</strong> Use a three-month average for the snapshot, because annual prepayments, tax bills and one-off costs distort a single month. Then check the trend: if burn is rising every month, the average flatters you, and the month-by-month projection matters more.</p><p><strong>Does revenue growth extend runway?</strong> Yes, if costs do not grow with it. In the example, 5% monthly revenue growth stretched 12 months of snapshot runway to about 14.4 months, and 10% growth removed the cash-out date entirely. Growth that requires proportional hiring extends runway by much less, or not at all.</p><p><strong>When should I start fundraising?</strong> Early enough that the cash-out date is not part of the negotiation. With 18 to 24 months of runway after a round, most founders start the next process with at least six months of cash still in hand, and sooner if the milestone takes longer than planned.</p><p><strong>What if my net burn is negative?</strong> Then you are cash-flow positive on a monthly basis and runway is not the constraint. The useful questions become how fast to reinvest, and whether the surplus survives seasonality, tax payments and working capital swings.</p><p><em>This guide is general information, not financial or investment advice. Figures are calculated illustrations using the stated assumptions. Your cash, costs, collections and growth will differ.</em></p><h2>Sources and assumptions</h2><p>Checked 16 December 2026.</p><ol><li>Runway and burn definitions, three-month averaging: <a href="https://founderpath.com/glossary/burn-rate">https://founderpath.com/glossary/burn-rate</a></li><li>Default alive test, origin and method: <a href="https://resources.rework.com/libraries/startup-terms/default-alive">https://resources.rework.com/libraries/startup-terms/default-alive</a></li><li>18 to 24 month planning range and fundraising timing: <a href="https://entrepreneur.nyu.edu/blog/2025/11/22/the-runway-equation-how-much-to-raise-and-when-to-spend-it/">https://entrepreneur.nyu.edu/blog/2025/11/22/the-runway-equation-how-much-to-raise-and-when-to-spend-it/</a></li><li>Sizing a round from milestones, runway and dilution: <a href="https://www.equidam.com/fundraising-strategy-how-much-and-when-to-raise/">https://www.equidam.com/fundraising-strategy-how-much-and-when-to-raise/</a></li><li>Example figures are illustrative and were projected month by month from the stated inputs. Revenue in month 1 is €20,000 and grows from month 2.</li></ol></main><footer class="footer"><div class="who"><strong>Samir Asadov</strong> · CFA · M&amp;A · Structured Finance</div><div class="footer-links"><a href="/">TOOLS</a><a href="/guides/">GUIDES</a><a href="/privacy">PRIVACY</a><a href="/terms">TERMS</a></div></footer></body></html>

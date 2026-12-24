@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to calculate your break-even point (with a worked example) | Asadov Stack</title><meta name="description" content="Break-even is fixed costs divided by contribution margin. Worked example: 1,000 customers at €50 a month, and why hiring and CAC move that number."><link rel="canonical" href="https://asadov-stack.netlify.app/guides/how-to-calculate-break-even-point/"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FFFFFF; --panel: #F8FAFC; --line: #E5E7EB;
+  --text: #0F172A; --muted: #475569; --dim: #94A3B8;
+  --accent: #14B8A6; --accent-strong: #0D9488;
+  --green: #10B981;
+}
+html, body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { min-height: 100vh; }
+a { color: var(--accent-strong); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  border-bottom: 1px solid var(--line); padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(12px); background-color: rgba(255,255,255,0.85);
+}
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700;
+  color: #FFFFFF; font-size: 16px; flex-shrink: 0;
+}
+.brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.2px; }
+.brand-role { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.back-link { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.back-link:hover { color: var(--accent-strong); text-decoration: none; }
+
+.prose {
+  max-width: 760px; margin: 0 auto; padding: 56px 28px 80px;
+}
+.prose .eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; font-weight: 600;
+  color: var(--accent-strong); margin-bottom: 12px;
+}
+.prose h1 {
+  font-size: 40px; font-weight: 700; letter-spacing: -1px;
+  line-height: 1.1; margin-bottom: 8px;
+}
+.prose .effective {
+  color: var(--muted); font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 40px; padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.prose h2 {
+  font-size: 18px; font-weight: 700; letter-spacing: -0.2px;
+  margin-top: 40px; margin-bottom: 12px; color: var(--text);
+}
+.prose p {
+  font-size: 15px; line-height: 1.75; color: #334155;
+  margin-bottom: 14px;
+}
+.prose ul {
+  margin: 0 0 14px 20px;
+}
+.prose ul li {
+  font-size: 15px; line-height: 1.75; color: #334155;
+  margin-bottom: 6px;
+}
+.prose strong { color: var(--text); }
+
+.footer {
+  padding: 32px 28px 40px; max-width: 1200px; margin: 0 auto;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; flex-wrap: wrap;
+}
+.footer .who { color: var(--muted); font-size: 13px; }
+.footer .who strong { color: var(--text); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { color: var(--dim); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1px; }
+.footer-links a:hover { color: var(--accent-strong); text-decoration: none; }
+
+@media (max-width: 640px) {
+  .prose { padding: 36px 20px 60px; }
+  .prose h1 { font-size: 30px; }
+  .topbar { padding: 12px 20px; }
+  .brand-role { display: none; }
+}
+
+.prose ol {margin:0 0 18px 22px;} .prose li {font-size:15px;line-height:1.75;color:#334155;margin-bottom:8px;}
+.prose a {text-decoration:underline;} .intro{font-size:18px!important;} .guide-card{border:1px solid var(--line);border-radius:12px;padding:24px;margin:22px 0;background:var(--panel);} .guide-card h2{margin-top:0;} .guide-card a{font-weight:600;} .assumptions{background:var(--panel);border-left:3px solid var(--accent);padding:16px;}
+.prose ol{margin:0 0 14px 20px}.prose ol li{font-size:15px;line-height:1.75;color:#334155;margin-bottom:6px}.prose table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}.prose th,.prose td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:#334155}.prose th{background:var(--panel);color:var(--text)}
+.prose table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}.prose th,.prose td{border:1px solid var(--line);padding:10px;text-align:left;line-height:1.5}.prose ol{margin:0 0 14px 20px}.prose ol li{font-size:15px;line-height:1.75;color:#334155;margin-bottom:6px}</style></head><body><header class="topbar"><a class="brand" href="/"><div class="brand-mark">SA</div><div><div class="brand-name">Asadov Stack</div><div class="brand-role">Practical tools for financial decisions</div></div></a><a class="back-link" href="/guides/">Guides</a></header><main class="prose"><div class="eyebrow">MODELUP GUIDE</div><h1>How to calculate your break-even point, and why it keeps moving</h1><h2>The 30-second answer</h2><p>Your break-even point is the sales level where revenue exactly covers costs, so profit is zero. The formula is fixed costs divided by contribution margin, where contribution margin is what each sale leaves after its variable costs. Example: you charge €50 a month, each customer costs €10 a month to serve, and your fixed costs are €40,000 a month. Each customer contributes €40, so you break even at 1,000 customers, or €50,000 of monthly revenue. Treat that as a snapshot. Hire one more person and the target rises. Count what customers cost to acquire and it rises again. The sections below show both effects in numbers.</p><h2>The three numbers you need</h2><ol><li>Price per sale. What a customer actually pays in a month, after discounts, not the list price nobody pays. Leave VAT out: you collect it for the tax authority, so it is not your revenue.</li><li>Variable cost per sale. Costs that rise with each customer: hosting, third-party data or API fees, payment processing, delivery, and support time that scales with customer numbers.</li><li>Fixed costs per month. Costs you pay whether you sell or not: salaries with employer costs, rent, core software, insurance, accountancy. Fixed means fixed for now, within a range. That qualification matters, as shown below.</li></ol><p>Contribution margin = price - variable cost. Contribution margin ratio = contribution margin / price.</p><p>Break-even customers = fixed costs / contribution margin. Break-even revenue = fixed costs / contribution margin ratio.</p><h2>A worked example</h2><p>Illustrative example only: a subscription business charging €50 a month per customer, with €10 of variable cost per customer and €40,000 a month of fixed costs.</p><ol><li>Contribution margin: €50 - €10 = €40 per customer, a ratio of 80%.</li><li>Break-even customers: €40,000 / €40 = 1,000 customers.</li><li>Break-even revenue: €40,000 / 0.80 = €50,000 a month. Check: 1,000 customers x €50 = €50,000, and costs are €40,000 fixed plus €10,000 variable, so profit is zero.</li></ol><p>Now read the result both ways. At 800 customers you lose €8,000 a month (800 x €40 = €32,000 of contribution against €40,000 fixed). At 1,300 customers you make €12,000 a month. That cushion is your margin of safety: (1,300 - 1,000) / 1,300 = about 23%, meaning sales could fall by roughly a quarter before you are back to losing money.</p><p>Want a target profit rather than zero? Add it to fixed costs. For €10,000 a month of profit: (€40,000 + €10,000) / €40 = 1,250 customers.</p><h2>Why the target moves: four sensitivities</h2><p>Same business, one change at a time.</p><table><thead><tr><th>Change</th><th>Break-even customers</th><th>Break-even revenue</th></tr></thead><tbody><tr><td>Base case: €50 price, €10 variable, €40,000 fixed</td><td>1,000</td><td>€50,000</td></tr><tr><td>Price rises to €55</td><td>about 889</td><td>about €48,900</td></tr><tr><td>Price cut to €45 to win deals</td><td>about 1,143</td><td>about €51,400</td></tr><tr><td>Variable cost rises to €15 (heavier support)</td><td>about 1,143</td><td>about €57,100</td></tr><tr><td>One hire adds €10,000 to fixed costs</td><td>1,250</td><td>€62,500</td></tr></tbody></table><p>Three things to notice:</p><ol><li>Price is the strongest lever. A €5 rise cuts the customer target by about 11%, and a €5 discount raises it by about 14%. Discounting to close deals is never free: you must find roughly one extra customer in seven just to stand still.</li><li>Fixed costs move in steps, not smoothly. They look fixed until growth forces a hire, a bigger office or a support rota, then the break-even point jumps. A plan that breaks even at 1,000 customers but needs a new hire at 1,100 has a much narrower profitable window than the formula suggests.</li><li>Variable costs are where optimism hides. If support, onboarding or data costs are really €15 per customer rather than €10, the target is 1,143 customers, not 1,000. Understating variable cost flatters every downstream number.</li></ol><h2>The trap the formula hides: acquisition cost</h2><p>The simple formula assumes customers arrive free. They do not. Suppose each new customer costs €240 to acquire, through ads, sales time and tools, and customers stay 20 months on average. That is €12 a month of acquisition cost per customer. Contribution after acquisition is €40 - €12 = €28, and the true break-even point is €40,000 / €28 = about 1,429 customers, not 1,000.</p><p>This is why break-even and unit economics belong in the same model. A business can pass its simple break-even point, grow fast, and still burn cash, because every new customer costs money up front and pays it back over time. Check three numbers together: break-even customers, what each customer costs to acquire, and how many months of contribution it takes to earn that cost back. In this example, payback is €240 / €40 = 6 months, which is workable. If payback were longer than customers typically stay, growth would destroy cash no matter what the break-even formula said.</p><h2>Break-even is not cash break-even</h2><p>Profit and cash are different months. Annual prepayments, payment terms, tax bills and loan repayments can leave a profitable month short of cash, and a loss-making month flush with it. So report two dates, not one: the month contribution first covers fixed costs, and the month the bank balance stops falling. If the second date is later than your cash allows, the first date does not save you. That is the runway question, and it needs a month-by-month projection rather than a single formula.</p><h2>Run your own numbers</h2><p>The formula takes a minute. The honest version needs your price, variable costs, hiring steps, acquisition cost and churn working together over time, which is what a financial model is for. ModelUp builds that first model for you. Describe your startup, review the pre-filled assumptions, and the free preview shows a 5-year P&amp;L summary, cash runway and break-even year, with no signup required. The fuller model adds conservative, base and aggressive scenarios, unit economics including CAC and LTV, a cap table and a formula-driven Excel download you can interrogate and rebuild. Treat it as a first draft to challenge, not as investor advice or a substitute for your own numbers.</p><p>Try ModelUp: <a href="https://modelups.netlify.app/">https://modelups.netlify.app/</a></p><p>Related reading:</p><ol><li>How to calculate startup runway, and why the simple formula misleads - <a href="https://asadov-stack.netlify.app/guides/how-to-calculate-startup-runway/">https://asadov-stack.netlify.app/guides/how-to-calculate-startup-runway/</a></li><li>When do solar panels pay for themselves? The payback maths, honestly - <a href="https://asadov-stack.netlify.app/guides/solar-payback/">https://asadov-stack.netlify.app/guides/solar-payback/</a></li><li>Asadov Stack tools for financial decisions - <a href="https://asadov-stack.netlify.app/">https://asadov-stack.netlify.app/</a></li></ol><h2>Common questions</h2><p><strong>What is the break-even formula?</strong> Break-even units = fixed costs / (price - variable cost per unit). Break-even revenue = fixed costs / contribution margin ratio, where the ratio is (price - variable cost) / price. In the example: €40,000 / €40 = 1,000 customers, and €40,000 / 0.80 = €50,000 of monthly revenue.</p><p><strong>What counts as a fixed cost and what counts as variable?</strong> Fixed costs do not change with sales volume in the short term: salaries, rent, core software. Variable costs rise with each sale: hosting, payment fees, materials, delivery, per-customer support. Some costs are semi-variable, such as a support team that grows in steps. Put the step in the model rather than pretending the cost is fixed forever.</p><p><strong>How do I calculate break-even with several products?</strong> Use a weighted average contribution margin based on your sales mix, or work from the whole month: margin ratio = (revenue - variable costs) / revenue, then break-even revenue = fixed costs / margin ratio. The answer holds only while the mix stays similar, so recheck it when the mix shifts.</p><p><strong>Does break-even include my own salary and loan repayments?</strong> It should include a realistic salary for you, or the business only breaks even by underpaying its founder. Loan repayments are cash out but not a profit-and-loss cost, apart from interest, so include them in the cash break-even check even if they sit outside the profit formula.</p><p><strong>Why did we pass break-even but still run out of cash?</strong> Usually acquisition cost, payment timing or a fixed-cost step. Growth spends cash before it collects it: you pay to acquire and serve customers now and receive their contribution over the following months. Compare your lowest projected cash point with your break-even date, not just the break-even date with today.</p><p><em>This guide is general information, not financial or investment advice. Figures are calculated illustrations using the stated assumptions. Your price, costs, churn and acquisition cost will differ.</em></p><h2>Sources and assumptions</h2><p>Checked 23 December 2026.</p><ol><li>Break-even and contribution margin formulas, margin of safety: <a href="https://stripe.com/ie/resources/more/how-to-calculate-the-break-even-point">https://stripe.com/ie/resources/more/how-to-calculate-the-break-even-point</a></li><li>Formula variants, target profit, fixed costs being fixed only within a range: <a href="https://calcfluent.com/guides/how-to-calculate-break-even-point/">https://calcfluent.com/guides/how-to-calculate-break-even-point/</a></li><li>LTV and CAC definitions behind the acquisition-cost section, including gross margin rather than revenue: <a href="https://revenuebug.com/guides/ltv-cac-ratio">https://revenuebug.com/guides/ltv-cac-ratio</a></li><li>ModelUp free preview scope and fuller model features, verified on the live site: <a href="https://modelups.netlify.app/">https://modelups.netlify.app/</a></li><li>Example figures are illustrative and were calculated from the stated inputs. Average customer life of 20 months and acquisition cost of €240 are assumptions to show the mechanism, not benchmarks.</li></ol></main><footer class="footer"><div class="who"><strong>Samir Asadov</strong> · CFA · M&amp;A · Structured Finance</div><div class="footer-links"><a href="/">TOOLS</a><a href="/guides/">GUIDES</a><a href="/privacy">PRIVACY</a><a href="/terms">TERMS</a></div></footer></body></html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to meal plan for the week: plan 5 dinners, not 7 | Asadov Stack</title><meta name="description" content="A weekly meal plan that survives a real week: five planned dinners, one leftovers night, one wildcard, overlapping ingredients and one shopping list. Worked example included."><link rel="canonical" href="https://asadov-stack.netlify.app/guides/how-to-meal-plan-for-the-week/"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FFFFFF; --panel: #F8FAFC; --line: #E5E7EB;
+  --text: #0F172A; --muted: #475569; --dim: #94A3B8;
+  --accent: #14B8A6; --accent-strong: #0D9488;
+  --green: #10B981;
+}
+html, body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { min-height: 100vh; }
+a { color: var(--accent-strong); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  border-bottom: 1px solid var(--line); padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(12px); background-color: rgba(255,255,255,0.85);
+}
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700;
+  color: #FFFFFF; font-size: 16px; flex-shrink: 0;
+}
+.brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.2px; }
+.brand-role { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.back-link { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.back-link:hover { color: var(--accent-strong); text-decoration: none; }
+
+.prose {
+  max-width: 760px; margin: 0 auto; padding: 56px 28px 80px;
+}
+.prose .eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; font-weight: 600;
+  color: var(--accent-strong); margin-bottom: 12px;
+}
+.prose h1 {
+  font-size: 40px; font-weight: 700; letter-spacing: -1px;
+  line-height: 1.1; margin-bottom: 8px;
+}
+.prose .effective {
+  color: var(--muted); font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 40px; padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.prose h2 {
+  font-size: 18px; font-weight: 700; letter-spacing: -0.2px;
+  margin-top: 40px; margin-bottom: 12px; color: var(--text);
+}
+.prose p {
+  font-size: 15px; line-height: 1.75; color: #334155;
+  margin-bottom: 14px;
+}
+.prose ul {
+  margin: 0 0 14px 20px;
+}
+.prose ul li {
+  font-size: 15px; line-height: 1.75; color: #334155;
+  margin-bottom: 6px;
+}
+.prose strong { color: var(--text); }
+
+.footer {
+  padding: 32px 28px 40px; max-width: 1200px; margin: 0 auto;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; flex-wrap: wrap;
+}
+.footer .who { color: var(--muted); font-size: 13px; }
+.footer .who strong { color: var(--text); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { color: var(--dim); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1px; }
+.footer-links a:hover { color: var(--accent-strong); text-decoration: none; }
+
+@media (max-width: 640px) {
+  .prose { padding: 36px 20px 60px; }
+  .prose h1 { font-size: 30px; }
+  .topbar { padding: 12px 20px; }
+  .brand-role { display: none; }
+}
+
+.prose ol {margin:0 0 18px 22px;} .prose li {font-size:15px;line-height:1.75;color:#334155;margin-bottom:8px;}
+.prose a {text-decoration:underline;} .intro{font-size:18px!important;} .guide-card{border:1px solid var(--line);border-radius:12px;padding:24px;margin:22px 0;background:var(--panel);} .guide-card h2{margin-top:0;} .guide-card a{font-weight:600;} .assumptions{background:var(--panel);border-left:3px solid var(--accent);padding:16px;}
+.prose ol{margin:0 0 14px 20px}.prose ol li{font-size:15px;line-height:1.75;color:#334155;margin-bottom:6px}.prose table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}.prose th,.prose td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:#334155}.prose th{background:var(--panel);color:var(--text)}
+.prose table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}.prose th,.prose td{border:1px solid var(--line);padding:10px;text-align:left;line-height:1.5}.prose ol{margin:0 0 14px 20px}.prose ol li{font-size:15px;line-height:1.75;color:#334155;margin-bottom:6px}</style></head><body><header class="topbar"><a class="brand" href="/"><div class="brand-mark">SA</div><div><div class="brand-name">Asadov Stack</div><div class="brand-role">Practical tools for financial decisions</div></div></a><a class="back-link" href="/guides/">Guides</a></header><main class="prose"><div class="eyebrow">DISHROLL GUIDE</div><h1>How to meal plan for the week: plan five dinners, not seven</h1>
+<h2>The 30-second answer</h2>
+<p>Do not plan seven dinners. Plan five, leave one night for leftovers and one night as a wildcard for eating out, a takeaway or whatever the week throws at you. Check the calendar first, so the busiest night gets the fastest meal. Build the five dinners around overlapping ingredients, so one pack of chicken, one bag of potatoes and one tray of peppers each appear twice instead of dying in the fridge. Then write one shopping list from the plan, minus what you already have, and shop once. That is the whole system. It takes one short session a week, and it replaces five separate &quot;what is for dinner&quot; decisions with one decision made when you are not hungry.</p>
+<h2>Why five dinners works better than seven</h2>
+<p>A seven-dinner plan assumes seven predictable evenings. Real weeks have a late meeting, a sick child, a birthday, or simply a night when nobody wants the meal assigned to Tuesday. Every missed planned dinner leaves its ingredients ageing in the fridge, which is how a plan turns into waste.</p>
+<p>Five planned dinners plus a leftovers night plus a wildcard absorbs that. If the week runs smoothly, the wildcard becomes a simple store-cupboard meal. If it does not, nothing perishable is stranded. You are planning for the week you actually have, not the week you wish you had.</p>
+<p>The money angle is real but should not be oversold. Ireland&#x27;s Environmental Protection Agency estimates food waste costs the average household about €700 a year, roughly €60 a month or €13.50 a week. A plan does not recover all of that. But the arithmetic shows the prize: cut that waste by a quarter and you save about €175 a year; cut it by half and you save about €350 a year, before counting any takeaway you did not order because dinner was already decided.</p>
+<h2>A worked example: one family, one shop</h2>
+<p>Illustrative example only: two adults and two children, five planned dinners, with budget caps the household sets for itself rather than prices from any one shop.</p>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;margin:14px 0;font-size:14px">
+<tr><th>Night</th><th>Dinner</th><th>Why it is on that night</th><th>Budget cap</th></tr>
+<tr><td>Monday</td><td>Lemon herb chicken traybake with potatoes and peppers</td><td>One tray, low effort after the weekend. Cook extra chicken and potatoes on purpose.</td><td>€19</td></tr>
+<tr><td>Tuesday</td><td>Veggie curry with rice</td><td>Fast, cheap, uses the second half of the pepper tray.</td><td>€14</td></tr>
+<tr><td>Wednesday</td><td>Chicken and potato soup with bread</td><td>Monday&#x27;s extra chicken and potatoes, finished rather than forgotten.</td><td>€6</td></tr>
+<tr><td>Thursday</td><td>Salmon traybake with broccoli</td><td>The one pricier night, placed where the week needs a lift.</td><td>€22</td></tr>
+<tr><td>Friday</td><td>Homemade pizzas on wraps</td><td>Children choose toppings. Uses leftover peppers, cheese and any cooked chicken.</td><td>€12</td></tr>
+<tr><td>Saturday</td><td>Leftovers and eggs on toast</td><td>The use-up night. Whatever is left gets eaten or frozen.</td><td>€4</td></tr>
+<tr><td>Sunday</td><td>Wildcard</td><td>Roast, eating out, or a store-cupboard pasta. Nothing perishable depends on it.</td><td>Not counted</td></tr>
+</table>
+<p>Total for the six home-cooked nights: €77 in budget caps, about €12.80 a night for four people, or about €3.20 a head. Your numbers will differ. The structure is the point, not the exact caps.</p>
+<p>Notice what the plan is doing:</p>
+<ol>
+<li>Chicken is bought once and eaten twice, on Monday and Wednesday, so no half-pack sits open.</li>
+<li>Peppers appear on Monday, Tuesday and Friday, so the tray is finished.</li>
+<li>Potatoes carry Monday and Wednesday.</li>
+<li>Friday is designed to absorb leftovers, not to need fresh ingredients.</li>
+<li>Saturday costs almost nothing because it was planned as a use-up night, not discovered as one.</li>
+</ol>
+<p>That overlap is where meal planning actually saves money. Not from clever recipes, but from buying ingredients with two jobs each and giving leftovers a named night before they pass their use-by date.</p>
+<h2>The weekly routine, step by step</h2>
+<ol>
+<li>Check the calendar (2 minutes). Mark the busiest night and any night you will not be home. The busiest night gets the fastest dinner, such as the soup or the wraps.</li>
+<li>Check the fridge, freezer and cupboards (3 minutes). Write down anything that needs using this week. At least one dinner should be built around it.</li>
+<li>Pick five dinners (5 minutes). Four from meals your household already eats without argument, and at most one new recipe, never on the busiest night. Give each night a loose theme if choosing feels hard: traybake, curry or rice, soup, fish, wraps or pizza.</li>
+<li>Check the overlap (2 minutes). For each fresh ingredient, ask where its second use is. If there is none, either add one or buy less.</li>
+<li>Write one shopping list from the plan (3 minutes). Go dinner by dinner, list what each needs, cross off what you already have, and merge duplicates into one line with a quantity.</li>
+<li>Shop once. Top-up shops are where impulse buys and duplicate ingredients creep back in.</li>
+</ol>
+<p>Fifteen minutes, once a week. If a night goes wrong, swap dinners between nights rather than abandoning the plan. The ingredients do not care which night they are eaten on, as long as use-by dates still work.</p>
+<h2>What usually goes wrong</h2>
+<ol>
+<li>Planning seven new recipes. Variety is the enemy of a first plan. Repeat proven dinners and rotate them across weeks.</li>
+<li>Ignoring the calendar. A slow-cooked meal assigned to the night of parents&#x27; evening will not happen, and its ingredients will age.</li>
+<li>Buying for recipes instead of for the week. Five recipes that share nothing produce five half-used packs of everything.</li>
+<li>No leftovers plan. Leftovers kept &quot;just in case&quot; are the most wasted food in Irish homes. Name the night they get eaten.</li>
+<li>Planning breakfasts and lunches in detail on day one. Start with dinners, where the money and the daily decision both sit. Add the rest only once dinners run themselves.</li>
+</ol>
+<h2>Plan your week with DishRoll</h2>
+<p>The routine above is simple, but choosing five dinners that fit your household, your budget and what everyone will actually eat is the part that stalls. DishRoll does that step for you. Describe your tastes, household and budget, and it builds a personalised week of meals with step-by-step recipes and a shopping list. If a night changes, AI Chef Chat can help you swap a meal or use up what is in the fridge. Treat the plan as a first draft to adapt to your week, your allergies and your budget, not as dietary advice.</p>
+<p>Try DishRoll: <a href="https://dishroll.netlify.app/">https://dishroll.netlify.app/</a></p>
+<p>Related reading:</p>
+<ol>
+<li>Are solar panels worth it in Ireland? Payback explained - <a href="https://asadov-stack.netlify.app/guides/solar-panel-payback-ireland/">https://asadov-stack.netlify.app/guides/solar-panel-payback-ireland/</a></li>
+<li>Mortgage overpayment: how much interest you actually save - <a href="https://asadov-stack.netlify.app/guides/mortgage-overpayment/">https://asadov-stack.netlify.app/guides/mortgage-overpayment/</a></li>
+<li>Asadov Stack tools for practical decisions - <a href="https://asadov-stack.netlify.app/">https://asadov-stack.netlify.app/</a></li>
+</ol>
+<h2>Common questions</h2>
+<p><strong>How many dinners should I plan each week?</strong></p>
+<p>Five is a good default for most households, plus one leftovers night and one wildcard. Plan seven only if your evenings are genuinely predictable and you enjoy cooking every night.</p>
+<p><strong>How long does meal planning take?</strong></p>
+<p>About 15 minutes once a week for dinners: calendar, fridge check, five dinners, overlap check, one shopping list. It replaces a daily decision and usually at least one top-up shop.</p>
+<p><strong>Does meal planning actually save money?</strong></p>
+<p>It can, mainly by cutting waste and impulse buys rather than by making ingredients cheaper. Food waste costs the average Irish household about €700 a year on EPA estimates, so even cutting waste by a quarter is worth about €175 a year. No plan guarantees a saving; the overlap and the use-up night are what do the work.</p>
+<p><strong>What if my children will not eat the planned meal?</strong></p>
+<p>Build the plan from dinners most of the table already eats, keep one new recipe a week at most, and use the wraps or pizza night as the pressure valve where everyone assembles their own. A plan the household rejects saves nothing.</p>
+<p><strong>Should I meal plan breakfasts and lunches too?</strong></p>
+<p>Not at first. Dinners carry most of the cost and all of the daily decision stress. Once five planned dinners run reliably for a few weeks, add a short rotation for lunches if you still need it.</p>
+<p><em>This guide is general information, not dietary, medical or financial advice. Budget caps and savings figures are illustrations using the stated assumptions. Your household, prices and waste will differ. Check use-by dates and store and reheat leftovers safely.</em></p>
+<h2>Sources and assumptions</h2>
+<p>Checked 17 December 2026.</p>
+<ol>
+<li>Household food waste cost of about €700 a year, about €60 a month: <a href="https://www.epa.ie/news-releases/news-releases-2025/epa-has-five-easy-steps-for-people-to-reduce-food-waste-and-save-money.php">https://www.epa.ie/news-releases/news-releases-2025/epa-has-five-easy-steps-for-people-to-reduce-food-waste-and-save-money.php</a></li>
+<li>Household share and scale of Irish food waste, 2024 figures: <a href="https://www.shelflife.ie/two-thirds-of-irish-consumers-unaware-households-are-biggest-source-of-food-waste/">https://www.shelflife.ie/two-thirds-of-irish-consumers-unaware-households-are-biggest-source-of-food-waste/</a></li>
+<li>Current family meal-planning guidance and the five-dinner pattern: <a href="https://nibbles.family/guides/how-to-meal-plan-for-a-family-of-four">https://nibbles.family/guides/how-to-meal-plan-for-a-family-of-four</a></li>
+<li>Weekly family meal plan structure, themes and shopping list method: <a href="https://befam.app/blog/en/weekly-family-meal-plan">https://befam.app/blog/en/weekly-family-meal-plan</a></li>
+<li>Example dinners, budget caps and savings are illustrative. Caps are household budget allocations, not surveyed shop prices. Waste savings are simple fractions of the EPA €700 estimate.</li>
+</ol></main><footer class="footer"><div class="who"><strong>Samir Asadov</strong> · CFA · M&amp;A · Structured Finance</div><div class="footer-links"><a href="/">TOOLS</a><a href="/guides/">GUIDES</a><a href="/privacy">PRIVACY</a><a href="/terms">TERMS</a></div></footer></body></html>

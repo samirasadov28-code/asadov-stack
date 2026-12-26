@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What to cook with the ingredients you have: pick a format first | Asadov Stack</title><meta name="description" content="No recipe matches your fridge. Pick a forgiving format instead: fried rice, frittata, soup, pasta or wraps. Worked example from one real fridge list."><link rel="canonical" href="https://asadov-stack.netlify.app/guides/what-to-cook-with-ingredients-you-have/"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FFFFFF; --panel: #F8FAFC; --line: #E5E7EB;
+  --text: #0F172A; --muted: #475569; --dim: #94A3B8;
+  --accent: #14B8A6; --accent-strong: #0D9488;
+  --green: #10B981;
+}
+html, body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { min-height: 100vh; }
+a { color: var(--accent-strong); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  border-bottom: 1px solid var(--line); padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(12px); background-color: rgba(255,255,255,0.85);
+}
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700;
+  color: #FFFFFF; font-size: 16px; flex-shrink: 0;
+}
+.brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.2px; }
+.brand-role { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.back-link { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.back-link:hover { color: var(--accent-strong); text-decoration: none; }
+
+.prose {
+  max-width: 760px; margin: 0 auto; padding: 56px 28px 80px;
+}
+.prose .eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; font-weight: 600;
+  color: var(--accent-strong); margin-bottom: 12px;
+}
+.prose h1 {
+  font-size: 40px; font-weight: 700; letter-spacing: -1px;
+  line-height: 1.1; margin-bottom: 8px;
+}
+.prose .effective {
+  color: var(--muted); font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 40px; padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.prose h2 {
+  font-size: 18px; font-weight: 700; letter-spacing: -0.2px;
+  margin-top: 40px; margin-bottom: 12px; color: var(--text);
+}
+.prose p {
+  font-size: 15px; line-height: 1.75; color: #334155;
+  margin-bottom: 14px;
+}
+.prose ul {
+  margin: 0 0 14px 20px;
+}
+.prose ul li {
+  font-size: 15px; line-height: 1.75; color: #334155;
+  margin-bottom: 6px;
+}
+.prose strong { color: var(--text); }
+
+.footer {
+  padding: 32px 28px 40px; max-width: 1200px; margin: 0 auto;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; flex-wrap: wrap;
+}
+.footer .who { color: var(--muted); font-size: 13px; }
+.footer .who strong { color: var(--text); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { color: var(--dim); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1px; }
+.footer-links a:hover { color: var(--accent-strong); text-decoration: none; }
+
+@media (max-width: 640px) {
+  .prose { padding: 36px 20px 60px; }
+  .prose h1 { font-size: 30px; }
+  .topbar { padding: 12px 20px; }
+  .brand-role { display: none; }
+}
+
+.prose ol {margin:0 0 18px 22px;} .prose li {font-size:15px;line-height:1.75;color:#334155;margin-bottom:8px;}
+.prose a {text-decoration:underline;} .intro{font-size:18px!important;} .guide-card{border:1px solid var(--line);border-radius:12px;padding:24px;margin:22px 0;background:var(--panel);} .guide-card h2{margin-top:0;} .guide-card a{font-weight:600;} .assumptions{background:var(--panel);border-left:3px solid var(--accent);padding:16px;}
+.prose ol{margin:0 0 14px 20px}.prose ol li{font-size:15px;line-height:1.75;color:#334155;margin-bottom:6px}.prose table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}.prose th,.prose td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:#334155}.prose th{background:var(--panel);color:var(--text)}
+.prose table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}.prose th,.prose td{border:1px solid var(--line);padding:10px;text-align:left;line-height:1.5}.prose ol{margin:0 0 14px 20px}.prose ol li{font-size:15px;line-height:1.75;color:#334155;margin-bottom:6px}</style></head><body><header class="topbar"><a class="brand" href="/"><div class="brand-mark">SA</div><div><div class="brand-name">Asadov Stack</div><div class="brand-role">Practical tools for financial decisions</div></div></a><a class="back-link" href="/guides/">Guides</a></header><main class="prose"><div class="eyebrow">DISHROLL GUIDE</div><h1>What to cook with the ingredients you have: pick a format, not a recipe</h1>
+<h2>The 30-second answer</h2>
+<p>Stop looking for a recipe that matches your fridge exactly. It does not exist, and the search is what sends people to the takeaway app. Instead, do three things. First, find the ingredient with the shortest life left, usually cooked leftovers, soft vegetables or open dairy, and build dinner around that. Second, pick a forgiving format that fits it: fried rice, frittata, soup, pasta, wraps or a traybake. Third, add one base, one protein and one flavour direction, such as soy and ginger, or lemon and herbs, and cook. If you have a base, something to bulk it out and a flavour, you already have dinner. The worked example below turns one ordinary fridge list into two dinners with no extra shop.</p>
+<h2>Why the recipe search fails</h2>
+<p>A recipe assumes a shopping list. Your fridge at 6pm on a Thursday is the opposite: half a pepper, cooked chicken from Tuesday, rice from yesterday, spinach going soft, four eggs and the end of a block of cheese. Searching that list returns recipes that need six of the seven things plus one ingredient you do not have, so you either shop again or give up.</p>
+<p>Formats work the other way round. A frittata does not care whether the filling is potato, peppers, spinach or ham. Fried rice accepts almost any cooked protein and any vegetable cut small. Soup takes the vegetables that are past their best and makes that a virtue. The format is fixed, the filling is whatever needs using, and that is exactly the shape of the problem.</p>
+<p>There is money in it too. Ireland&#x27;s Environmental Protection Agency estimates food waste costs the average household about €700 a year, roughly €60 a month. One use-up dinner a week that replaces a €15 top-up shop is worth up to €780 a year before you count anything else, and even a quarter of that is about €195. Those are illustrations, not promises. The point is that the fridge already contains paid-for dinners, and the format trick is how you collect them.</p>
+<h2>A worked example: one fridge, two dinners</h2>
+<p>Illustrative example only. It is Thursday evening. The fridge holds:</p>
+<ol>
+<li>About 300g cooked chicken from Tuesday.</li>
+<li>About 400g cooked rice from yesterday, chilled promptly.</li>
+<li>One pepper and a handful of spinach going soft.</li>
+<li>Four eggs, about 80g grated cheese, four wraps.</li>
+<li>Frozen peas, soy sauce, garlic and a lemon in the cupboard and freezer.</li>
+</ol>
+<p>The shortest clock is the cooked chicken and rice, so they choose tonight&#x27;s dinner.</p>
+<p><strong>Dinner one, tonight: chicken fried rice.</strong> Fry garlic and the diced pepper in oil, add the cold rice and break it up, then add the shredded chicken and a mug of frozen peas. Push it to one side, scramble two eggs in the gap, fold everything together with soy sauce and a squeeze of lemon. Cold rice fries better than fresh because the grains have dried out. About 15 minutes, no shop, and the two most perishable items are gone.</p>
+<p><strong>Dinner two, tomorrow: spinach and cheese wraps.</strong> Wilt the spinach in a pan, beat the remaining two eggs, pour them over and let them set softly, then fold the mixture into the wraps with the grated cheese and toast the wraps in the dry pan until crisp. About 10 minutes. The spinach, eggs, cheese and wraps are all finished rather than ageing.</p>
+<p>Notice what happened. Nothing was bought. The chicken and rice were eaten inside their safe window instead of being found on Sunday. And the decision took one minute, because the format was chosen before the ingredients were debated.</p>
+<h2>The five formats that cover almost everything</h2>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;margin:14px 0;font-size:14px">
+<tr><th>If you have</th><th>Make</th><th>Filling that works</th><th>Time</th></tr>
+<tr><td>Cold cooked rice</td><td>Fried rice</td><td>Any cooked meat, eggs, frozen peas, carrots, spring onions</td><td>About 15 minutes</td></tr>
+<tr><td>Eggs and leftovers</td><td>Frittata</td><td>Cooked potato, greens, onion, peppers, ham, cheese</td><td>About 25 minutes</td></tr>
+<tr><td>Vegetables past their best</td><td>Soup</td><td>Beans, lentils, pasta, shredded chicken, potato</td><td>30 to 45 minutes</td></tr>
+<tr><td>Dry pasta and a little of everything</td><td>Pasta toss</td><td>Tinned tuna, spinach, tomatoes, broccoli, cheese, lemon</td><td>About 20 minutes</td></tr>
+<tr><td>Wraps or bread and cheese</td><td>Quesadillas or toasted wraps</td><td>Beans, cooked chicken, peppers, sweetcorn, greens</td><td>About 10 minutes</td></tr>
+</table>
+<p>Two rules make the table work. Cut everything to a similar small size, so it cooks at the same speed. And pick one flavour direction and stop: soy, ginger and garlic; lemon, herbs and olive oil; or tomato and smoked paprika. Mixed flavour directions are why use-up dinners taste like leftovers. One clear direction is why they taste like a meal.</p>
+<h2>The two-minute method</h2>
+<ol>
+<li>Find the shortest clock (30 seconds). Cooked leftovers first, then soft vegetables, open dairy, and raw meat or fish near its use-by date. That ingredient is the centre of dinner.</li>
+<li>Pick the format from the table (30 seconds). Match it to what you have, not to what you fancy. Rice means fried rice. Eggs mean frittata. Wraps mean quesadillas.</li>
+<li>Check the three slots (30 seconds). One base, one protein, one flavour direction. If a slot is empty, the freezer and cupboard usually fill it: frozen peas, tinned beans, eggs, cheese, soy sauce, lemon, dried herbs.</li>
+<li>Cook it hot and serve it properly (the rest). A use-up dinner plated like a real dinner gets eaten like one. The same food picked at from containers becomes waste by Friday.</li>
+</ol>
+<h2>Safety first: the limits that matter</h2>
+<p>Use-up cooking only works inside safe limits, and Irish guidance is clear:</p>
+<ol>
+<li>Get leftovers into the fridge within two hours of cooking, and cooked rice within one hour.</li>
+<li>Eat refrigerated leftovers within two to three days. Tuesday&#x27;s chicken is Thursday&#x27;s deadline, not the weekend&#x27;s.</li>
+<li>Reheat leftovers only once, until steaming hot all the way through, above 70°C. Soups and stews should boil for a few minutes so the meat heats through.</li>
+<li>Keep the fridge at 5°C or below, and if in doubt, throw it out. No saved dinner is worth a sick household.</li>
+</ol>
+<p>Freezing is the escape hatch when the clock is too short. Freeze cooked meat, soup and sauce in labelled portions on the day you realise you will not eat them, not on the day they expire.</p>
+<h2>Plan the week, then let DishRoll handle the gaps</h2>
+<p>The format trick rescues unplanned nights. Planning stops most of them happening. DishRoll builds a personalised week of meals, step-by-step recipes and a shopping list from your tastes, household and budget, so the fridge holds ingredients with a job already assigned. When the week changes anyway, AI Chef Chat is the place to ask what to make with what is left, or how to swap a meal without a second shop. Treat every suggestion as a draft to adapt to your household, allergies and budget, not as dietary advice.</p>
+<p>Try DishRoll: <a href="https://dishroll.netlify.app/">https://dishroll.netlify.app/</a></p>
+<p>Related reading:</p>
+<ol>
+<li>How to meal plan for the week: plan five dinners, not seven - <a href="https://asadov-stack.netlify.app/guides/how-to-meal-plan-for-the-week/">https://asadov-stack.netlify.app/guides/how-to-meal-plan-for-the-week/</a></li>
+<li>Asadov Stack tools for practical decisions - <a href="https://asadov-stack.netlify.app/">https://asadov-stack.netlify.app/</a></li>
+</ol>
+<h2>Common questions</h2>
+<p><strong>What can I make with the ingredients I already have?</strong></p>
+<p>Pick a format first: fried rice if you have cold rice, frittata if you have eggs, soup if vegetables are fading, pasta if the cupboard is your base, wraps or quesadillas if you have bread or tortillas and cheese. Build it around the ingredient with the shortest life, add a base, a protein and one flavour direction, and cook.</p>
+<p><strong>How do I decide what to cook tonight?</strong></p>
+<p>Let the fridge decide. The ingredient closest to its use-by date, usually cooked leftovers, chooses the dinner, and the format table turns it into a meal. Deciding by expiry removes the daily debate and cuts waste at the same time.</p>
+<p><strong>How long do leftovers keep in the fridge?</strong></p>
+<p>Two to three days, stored covered at 5°C or below, and reheated only once until steaming hot throughout. Cooked rice should be chilled within one hour of cooking and eaten within a day or so. If you will not eat something inside that window, freeze it early instead.</p>
+<p><strong>Does cooking from the fridge actually save money?</strong></p>
+<p>It can, because the ingredients are already paid for. Food waste costs the average Irish household about €700 a year on EPA estimates, so one use-up dinner a week replacing a €15 top-up shop is worth up to about €780 a year in illustration. Your saving depends on what you would otherwise have bought and binned.</p>
+<p><strong>What if I am missing one ingredient?</strong></p>
+<p>Swap by job, not by name. No spring onions: use onion, leek or chives. No fresh herbs: use dried herbs or lemon zest. No chicken: use eggs, beans, tinned tuna or cheese. Formats forgive substitutions. Only the base and the flavour direction really matter.</p>
+<p><em>This guide is general information, not dietary, medical or financial advice. Examples and savings figures are illustrations using the stated assumptions. Check use-by dates, store leftovers safely and reheat them only once, until steaming hot.</em></p>
+<h2>Sources and assumptions</h2>
+<p>Checked 24 December 2026.</p>
+<ol>
+<li>Household food waste cost of about €700 a year, about €60 a month, and festive leftovers: <a href="https://www.epa.ie/news-releases/news-releases-2025/plan-your-festive-food-and-save-money-this-christmas.php">https://www.epa.ie/news-releases/news-releases-2025/plan-your-festive-food-and-save-money-this-christmas.php</a></li>
+<li>Leftover storage and reheating: use within two to three days, fridge at 0 to 5°C, reheat to 70°C or higher, reheat only once: <a href="https://www.fsai.ie/consumer-advice/food-safety-and-hygiene/cooking-and-reheating">https://www.fsai.ie/consumer-advice/food-safety-and-hygiene/cooking-and-reheating</a></li>
+<li>Fridge-first method and format templates in current competing guides: <a href="https://cookifychef.com/en/blog/what-to-cook-with-whats-in-your-fridge">https://cookifychef.com/en/blog/what-to-cook-with-whats-in-your-fridge</a> and <a href="https://hedgehogchef.com/blog/cook-with-what-you-have">https://hedgehogchef.com/blog/cook-with-what-you-have</a></li>
+<li>DishRoll features, verified on the live site: <a href="https://dishroll.netlify.app/">https://dishroll.netlify.app/</a></li>
+<li>The fridge list, timings and savings are illustrative. The €780 figure is one €15 top-up shop a week for 52 weeks, before any costs, and is an upper illustration rather than a forecast.</li>
+</ol></main><footer class="footer"><div class="who"><strong>Samir Asadov</strong> · CFA · M&amp;A · Structured Finance</div><div class="footer-links"><a href="/">TOOLS</a><a href="/guides/">GUIDES</a><a href="/privacy">PRIVACY</a><a href="/terms">TERMS</a></div></footer></body></html>

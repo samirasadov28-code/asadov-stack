@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Why Polymarket and Kalshi prices differ on the same event | Asadov Stack</title><meta name="description" content="Same event, two prices. Why Polymarket and Kalshi gaps open, what fees and spreads do to them, and the five checks before you call it arbitrage."><link rel="canonical" href="https://asadov-stack.netlify.app/guides/why-polymarket-and-kalshi-prices-differ/"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FFFFFF; --panel: #F8FAFC; --line: #E5E7EB;
+  --text: #0F172A; --muted: #475569; --dim: #94A3B8;
+  --accent: #14B8A6; --accent-strong: #0D9488;
+  --green: #10B981;
+}
+html, body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { min-height: 100vh; }
+a { color: var(--accent-strong); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  border-bottom: 1px solid var(--line); padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(12px); background-color: rgba(255,255,255,0.85);
+}
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700;
+  color: #FFFFFF; font-size: 16px; flex-shrink: 0;
+}
+.brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.2px; }
+.brand-role { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.back-link { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.back-link:hover { color: var(--accent-strong); text-decoration: none; }
+
+.prose {
+  max-width: 760px; margin: 0 auto; padding: 56px 28px 80px;
+}
+.prose .eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; font-weight: 600;
+  color: var(--accent-strong); margin-bottom: 12px;
+}
+.prose h1 {
+  font-size: 40px; font-weight: 700; letter-spacing: -1px;
+  line-height: 1.1; margin-bottom: 8px;
+}
+.prose .effective {
+  color: var(--muted); font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 40px; padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.prose h2 {
+  font-size: 18px; font-weight: 700; letter-spacing: -0.2px;
+  margin-top: 40px; margin-bottom: 12px; color: var(--text);
+}
+.prose p {
+  font-size: 15px; line-height: 1.75; color: #334155;
+  margin-bottom: 14px;
+}
+.prose ul {
+  margin: 0 0 14px 20px;
+}
+.prose ul li {
+  font-size: 15px; line-height: 1.75; color: #334155;
+  margin-bottom: 6px;
+}
+.prose strong { color: var(--text); }
+
+.footer {
+  padding: 32px 28px 40px; max-width: 1200px; margin: 0 auto;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; flex-wrap: wrap;
+}
+.footer .who { color: var(--muted); font-size: 13px; }
+.footer .who strong { color: var(--text); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { color: var(--dim); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1px; }
+.footer-links a:hover { color: var(--accent-strong); text-decoration: none; }
+
+@media (max-width: 640px) {
+  .prose { padding: 36px 20px 60px; }
+  .prose h1 { font-size: 30px; }
+  .topbar { padding: 12px 20px; }
+  .brand-role { display: none; }
+}
+
+.prose ol {margin:0 0 18px 22px;} .prose li {font-size:15px;line-height:1.75;color:#334155;margin-bottom:8px;}
+.prose a {text-decoration:underline;} .intro{font-size:18px!important;} .guide-card{border:1px solid var(--line);border-radius:12px;padding:24px;margin:22px 0;background:var(--panel);} .guide-card h2{margin-top:0;} .guide-card a{font-weight:600;} .assumptions{background:var(--panel);border-left:3px solid var(--accent);padding:16px;}
+.prose ol{margin:0 0 14px 20px}.prose ol li{font-size:15px;line-height:1.75;color:#334155;margin-bottom:6px}.prose table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}.prose th,.prose td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:#334155}.prose th{background:var(--panel);color:var(--text)}
+.prose table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}.prose th,.prose td{border:1px solid var(--line);padding:10px;text-align:left;line-height:1.5}.prose ol{margin:0 0 14px 20px}.prose ol li{font-size:15px;line-height:1.75;color:#334155;margin-bottom:6px}</style></head><body><header class="topbar"><a class="brand" href="/"><div class="brand-mark">SA</div><div><div class="brand-name">Asadov Stack</div><div class="brand-role">Practical tools for financial decisions</div></div></a><a class="back-link" href="/guides/">Guides</a></header><main class="prose"><div class="eyebrow">POLYMIND GUIDE</div><h1>Why Polymarket and Kalshi prices differ on the same event</h1>
+<h2>The 30-second answer</h2>
+<p>Because they are two separate exchanges, not one market with two shopfronts. Each has its own order book, its own traders, its own fees and its own rulebook, and money and access do not move freely between them. So the same event can trade at 52 cents on one venue and 58 cents on the other, and both prices can be honest. Before you read a gap as free money, check five things: whether the two contracts really settle on the same rule, source and deadline; what you would actually pay at the ask on each side, not the headline price; what both venues charge in taker fees; how much size is really available at those prices; and whether either quote is simply stale. Most headline gaps fail at step two or three. The gap that survives all five is usually telling you the two crowds disagree, which is information worth researching, not a profit already locked in.</p>
+<h2>Two prices, two crowds</h2>
+<p>A prediction market price is a probability in disguise. A Yes share at 52 cents means that venue&#x27;s traders put the event at roughly 52%, because a winning share pays exactly $1 and a losing share pays nothing. The key word is &quot;that venue&#x27;s&quot;. Polymarket and Kalshi do not share an order book, so there is no single price to agree on. Each price is the meeting point of the buyers and sellers who happen to be on that platform, funded in that platform&#x27;s money, allowed in under that platform&#x27;s country rules.</p>
+<p>That alone explains a lot of small gaps. The two user bases differ in where they live and what they follow, which shows up most on politics and international events. Funding differs too: one side holds dollars, the other a crypto balance, and moving money across takes time and sometimes fees. And access differs: each venue is open in different countries, so many traders can only ever trade one side. A gap can only be closed by someone who can hold both legs at once, and that is a smaller group than either venue&#x27;s full user base. Gaps that would vanish in seconds on connected exchanges can sit open here for hours.</p>
+<h2>The contracts may not be the same bet</h2>
+<p>The headline question is not the contract. The rules are. Two markets with near-identical titles can still differ on details that move the price for good reason:</p>
+<ol><li>Resolution source. One may settle on an official release, the other on a named data provider or a media call. If the sources can disagree, the contracts are different bets.</li><li>Deadline and time zone. A cut-off a few hours apart matters when news can land in between.</li><li>Touch versus close. &quot;Reaches a level at any point&quot; pays in more states of the world than &quot;closes above it on the date&quot;, so it should cost more.</li><li>Edge cases. What happens if the event is postponed, a candidate withdraws, or the answer is unclear? One venue may have a 50/50 outcome that the other does not, and that clause has a price.</li></ol>
+<p>So the first check on any gap is boring and decisive: read both rulebooks. If they settle differently, there is no arbitrage to discuss. There are just two related bets at two prices, which is exactly what you would expect.</p>
+<h2>A worked example: a 6-cent gap that is not there</h2>
+<p>Illustrative example only. The event, prices and fees below are invented or simplified to show the arithmetic, not taken from a live market. Fee rates change, so check each venue&#x27;s current schedule before relying on any figure.</p>
+<p>A market on whether a central bank cuts rates at its next meeting shows Yes at 52 cents on Polymarket and 58 cents on Kalshi. Six cents apart. It looks like you could buy Yes cheap on one side, buy No cheap on the other, and pocket the difference whichever way it resolves.</p>
+<p>Now price it properly, for 100 shares each side. You do not pay the headline price; you pay the ask, the lowest price someone is actually offering. Say the real asks are 54 cents for Yes on Polymarket and 44 cents for No on Kalshi.</p>
+<ol><li>Polymarket Yes: 100 shares at 54 cents costs $54.00.</li><li>Kalshi No: 100 shares at 44 cents costs $44.00.</li><li>Together that is $98.00 for a pair that pays $100 if both markets settle the same way. The 6-cent headline gap is already a 2-cent gap, because headline prices are usually a midpoint or a last trade, not the price you can buy at.</li><li>Then fees. Both venues charge takers, the traders whose orders fill immediately, a fee shaped as rate times shares times price times (1 minus price), so it is largest near 50 cents. Using illustrative rates of 0.05 on Polymarket and 0.07 on Kalshi: Polymarket fee is 100 x 0.05 x 0.54 x 0.46, about $1.24. Kalshi fee is 100 x 0.07 x 0.44 x 0.56, about $1.72.</li><li>Total cost: $98.00 plus about $2.97 in fees is about $100.97, for a pair that pays $100 at best.</li></ol>
+<p>The 6-cent gap was a loss of about 97 cents per $100 before anything else goes wrong. And plenty else can: the ask you saw may only cover a handful of shares before the price steps up; one leg may fill while the other moves, leaving you holding a one-sided bet; the money is tied up until settlement, which can be months; and if the two rulebooks differ on a detail that ends up mattering, both legs can lose. None of that makes cross-venue gaps useless. It makes the headline number the start of the work, not the answer.</p>
+<h2>When a gap is telling you something</h2>
+<p>Strip out spreads, fees and rule differences, and a remaining gap usually means one of three things:</p>
+<ol><li>News reached one crowd first. In a fast market, one venue reprices minutes before the other. That is a prompt to find the news, not proof either price is wrong.</li><li>The crowds genuinely disagree. Different users, different information, different priors. On international events especially, that disagreement itself is the interesting signal.</li><li>One book is thin or stale. A price set by a single small trade hours ago is not a live opinion. Check when each side last traded and how much size sits behind the quote before comparing them.</li></ol>
+<p>In all three cases the useful response is research: what changed, who is trading, and which rulebook you actually want exposure to. Chasing the gap mechanically, without that, is how a 6-cent &quot;edge&quot; becomes the worked example above.</p>
+<h2>A short checklist for any cross-venue gap</h2>
+<ol><li>Same bet? Read both rulebooks: source, deadline, edge cases. If they differ, stop calling it a gap.</li><li>Real prices? Use the ask on each leg, at the same moment, not headline or last-trade prices.</li><li>Fees in? Add both taker fees. Near 50 cents they can total roughly 3 cents per $1 pair, which swallows most small gaps.</li><li>Size real? Check how many shares are actually offered at those asks, and what the next levels cost.</li><li>Quotes fresh? When did each side last trade, and is either price just an old print in a thin book?</li><li>Both legs reachable? Can you actually fund and hold positions on both venues, in your jurisdiction, until settlement?</li></ol>
+<h2>Watch both venues with PolyMind</h2>
+<p>Running those checks by hand means watching two venues and refreshing market pages. PolyMind does the watching step: it is a free browser dashboard that checks Polymarket about every 15 seconds and Kalshi about every 30 seconds while the page is visible and polling is active, and surfaces large trades, volume changes and price moves as alerts, each with an AI explanation of what changed. When one venue moves and the other has not, that is your cue to run the checklist above against the source markets. PolyMind does not place trades, its AI can be wrong, and an alert is a prompt for research, not evidence of an investment edge.</p>
+<p>Try PolyMind: <a href="https://polyminds.netlify.app/">https://polyminds.netlify.app/</a></p>
+<p>Related reading:</p>
+<ol><li>What a Polymarket whale trade means, and what to check next - <a href="https://asadov-stack.netlify.app/guides/polymarket-whale-trade-meaning/">https://asadov-stack.netlify.app/guides/polymarket-whale-trade-meaning/</a></li><li>Asadov Stack tools for practical decisions - <a href="https://asadov-stack.netlify.app/">https://asadov-stack.netlify.app/</a></li></ol>
+<h2>Common questions</h2>
+<p><strong>Why is the same event cheaper on Polymarket than on Kalshi, or the other way round?</strong> Because the venues are separate exchanges with separate order books, traders, fees and rulebooks, and money and access do not move freely between them. Each price reflects its own crowd. Small gaps are normal; large ones are usually a rule difference, a thin or stale book, or news that reached one crowd first.</p>
+<p><strong>Is a price gap between Polymarket and Kalshi free money?</strong> Rarely. You pay the ask on each leg, not the headline price, and both venues charge taker fees that are largest near 50 cents. A 6-cent headline gap can be a loss after spreads and fees, as the worked example shows. A real arbitrage needs identical settlement rules, enough size at both asks, both legs filled before prices move, and accounts you can actually fund on both venues.</p>
+<p><strong>Which price is right when the two venues disagree?</strong> Neither is automatically right. Each is its own crowd&#x27;s current view, and the disagreement can come from different information, different users or a stale quote. Check which side traded recently, how deep each book is, whether the rulebooks match, and whether there is news one side has not priced yet.</p>
+<p><strong>What fees do Polymarket and Kalshi charge?</strong> Both charge takers a fee shaped as rate times shares times price times (1 minus price), so it peaks near 50 cents and shrinks towards the extremes. Rates differ by venue and, on Polymarket, by market category, and they change over time. Check each venue&#x27;s current fee schedule and the fee shown before you confirm an order, rather than relying on any guide, including this one.</p>
+<p><strong>Does PolyMind trade the gap for me?</strong> No. PolyMind is a browser dashboard for spotting unusual activity on Polymarket and Kalshi, with an AI explanation on each alert. It checks Polymarket about every 15 seconds and Kalshi about every 30 seconds while the page is visible and polling is active. It does not place trades, and it does not send push alerts while you are away from your screen.</p>
+<p><em>This guide is general information, not financial or investment advice. Prediction markets carry risk, you can lose the full amount traded, and they may not be available in every jurisdiction. Check the source markets, their resolution rules, current fee schedules and your local rules before acting. The worked example is illustrative; its event, prices and fee rates are invented or simplified.</em></p>
+<h2>Sources and assumptions</h2>
+<p>Checked 25 December 2026.</p>
+<ol><li>Five reasons the same event trades at two prices, including separate rules, fees, funding, access, crowds and stale snapshots: <a href="https://predictiontool.ai/blog/why-polymarket-and-kalshi-prices-differ">https://predictiontool.ai/blog/why-polymarket-and-kalshi-prices-differ</a></li><li>Cross-venue arbitrage mechanics, taker fee shape on both venues and why a gap under about 2 to 3 cents is not an arbitrage after fees: <a href="https://launchpoly.com/blog/polymarket-kalshi-arbitrage-guide">https://launchpoly.com/blog/polymarket-kalshi-arbitrage-guide</a></li><li>Worked fee arithmetic for a 97-cent pair, ask-price rule and identical-settlement condition: <a href="https://www.vridhhi.com/prediction-market-arbitrage">https://www.vridhhi.com/prediction-market-arbitrage</a></li><li>Rulebook details that make two contracts different bets, including resolution source, deadline, touch versus close and 50/50 edge cases: <a href="https://kresmion.com/learn/polymarket-vs-kalshi-same-question-different-price">https://kresmion.com/learn/polymarket-vs-kalshi-same-question-different-price</a></li><li>PolyMind features, polling intervals and limits, verified on the live page: <a href="https://polyminds.netlify.app/">https://polyminds.netlify.app/</a></li><li>The worked example is invented. Share costs and fees are simple arithmetic on the stated prices and illustrative rates, before slippage, rounding, funding costs and the cost of tying up money until settlement.</li></ol></main><footer class="footer"><div class="who"><strong>Samir Asadov</strong> · CFA · M&amp;A · Structured Finance</div><div class="footer-links"><a href="/">TOOLS</a><a href="/guides/">GUIDES</a><a href="/privacy">PRIVACY</a><a href="/terms">TERMS</a></div></footer></body></html>
